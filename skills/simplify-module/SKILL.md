@@ -18,7 +18,7 @@ Make a module smaller and clearer while every observable behavior stays identica
 
 List candidate changes. Each cycle takes the one that removes the most lines, branches, or nesting levels within the cycle limit. Safety comes from tests and gates, not from picking the smallest change.
 
-- Delete dead code: unused symbols, unreachable branches, stale comments. Delete an unimported export only if the module is not a published package or entry point and nothing loads it by name; otherwise list it for the user.
+- Delete dead code: unused private symbols, unreachable branches, stale comments. An export with no in-repo callers may still have outside callers: list it, and delete it only after the user confirms.
 - Flatten control flow: guard clauses, early returns, fewer nesting levels.
 - Replace a hand-written structure or loop with a standard-library one that keeps every edge case.
 - Merge logic repeated 3+ times, or twice at 5+ lines, into a helper with at most 3 parameters and no boolean flag.
