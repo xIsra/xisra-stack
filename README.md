@@ -16,6 +16,7 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 | --- | --- |
 | [explain-flow](skills/explain-flow/SKILL.md) | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
 | [simplify-module](skills/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
+| [token-diet](skills/token-diet/SKILL.md) | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
 
 ## License
 
