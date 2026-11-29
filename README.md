@@ -15,6 +15,7 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 | Skill | Use it to |
 | --- | --- |
 | [explain-flow](skills/explain-flow/SKILL.md) | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
+| [simplify-module](skills/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
 
 ## License
 
