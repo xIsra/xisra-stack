@@ -20,6 +20,7 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 | [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
 | [simplify-module](skills/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
 | [token-diet](skills/token-diet/SKILL.md) | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
+| [viral-media-formats](skills/viral-media-formats/SKILL.md) | Pick or adapt a proven short-form hook format, then outline the beats for a post, reel, or video. |
 
 ## License
 
