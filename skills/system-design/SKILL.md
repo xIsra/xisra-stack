@@ -2,7 +2,7 @@
 name: system-design
 description: Use when designing or reviewing the architecture of a software system or service.
 metadata:
-  related_skills: agentic-system-design, prd-review
+  related_skills: agentic-system-design, prd-review, domain-driven-design
 ---
 
 # System design

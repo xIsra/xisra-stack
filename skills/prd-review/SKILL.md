@@ -2,7 +2,7 @@
 name: prd-review
 description: Use when writing, reviewing, or checking the readiness of a product requirements document (PRD).
 metadata:
-  related_skills: system-design, agentic-system-design
+  related_skills: system-design, agentic-system-design, domain-driven-design
 ---
 
 # PRD review
@@ -19,7 +19,8 @@ Section 7 (technical and non-functional requirements) should hand off to [system
 2. **Walk sections 1-9 in order.** Apply checklist items, record evidence (links, quotes, metrics, or "missing"), and keep a decision log for choices that close open questions.
 3. **Mark each CHECKPOINT** as Pass, Fail, or N/A. Fail needs a concrete fix. N/A needs a one-line reason.
 4. **Hand off technical depth.** For section 7, summarize product NFRs here, then point architecture work at system-design (and agentic-system-design when agents are in scope).
-5. **Output.** A readiness report or revised PRD that includes: checkpoint ledger, gaps ranked by risk (user harm and launch blockers first), open questions with owner and due date, kill/success thresholds, and sign-off status.
+5. **Domain model next.** Once the PRD is Approved, [domain-driven-design](../domain-driven-design/SKILL.md) is the recommended next step to translate it into a domain model (soft recommendation, not a hard gate).
+6. **Output.** A readiness report or revised PRD that includes: checkpoint ledger, gaps ranked by risk (user harm and launch blockers first), open questions with owner and due date, kill/success thresholds, and sign-off status.
 
 Do not invent research, metrics, stakeholder names, or compliance facts. Leave marked placeholders such as `[baseline TBD]` when data is missing.
 

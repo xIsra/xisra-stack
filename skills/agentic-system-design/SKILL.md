@@ -3,7 +3,7 @@ name: agentic-system-design
 description: Use when designing or reviewing a system that mixes deterministic services with AI agents.
 metadata:
   requires: system-design
-  related_skills: prd-review
+  related_skills: prd-review, domain-driven-design
 ---
 
 # Agentic system design
