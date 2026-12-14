@@ -3,6 +3,7 @@ name: agentic-system-design
 description: Use when designing or reviewing a system that mixes deterministic services with AI agents.
 metadata:
   requires: system-design
+  related_skills: prd-review
 ---
 
 # Agentic system design
@@ -15,7 +16,7 @@ For the full item-by-item checklist, see [references/checklist.md](references/ch
 
 ## Workflow
 
-1. **Deterministic baseline.** Run [system-design](../system-design/SKILL.md) (or attach an existing review) for the non-agent plane. Record its checkpoint ledger. Failures there block shipping even if agent sections look green.
+1. **Deterministic baseline.** An approved PRD from [prd-review](../prd-review/SKILL.md) is the recommended input for requirements; it is not a hard gate. Run [system-design](../system-design/SKILL.md) (or attach an existing review) for the non-agent plane. Record its checkpoint ledger. Failures there block shipping even if agent sections look green.
 2. **Scope the agentic slice.** Name which steps are agentic vs deterministic. Prefer the simplest pattern that works: a single LLM call, then a fixed workflow, then an autonomous agent only when steps cannot be predefined (see Anthropic, *Building effective agents*).
 3. **Walk sections 1-8 in order.** Apply agent-specific checklist items only. Where a concern is already covered by system-design, write `see system-design §N` and move on.
 4. **Mark each CHECKPOINT** as Pass, Fail, or N/A. Fail means a gap with a concrete fix. N/A needs a one-line reason.

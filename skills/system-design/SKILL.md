@@ -2,7 +2,7 @@
 name: system-design
 description: Use when designing or reviewing the architecture of a software system or service.
 metadata:
-  related_skills: agentic-system-design
+  related_skills: agentic-system-design, prd-review
 ---
 
 # System design
@@ -15,7 +15,7 @@ If the system includes LLM agents or tool-using autonomy, finish this skill for 
 
 ## Workflow
 
-1. **Scope.** Name the system boundary, users, and whether this is greenfield or a review. Default to a modular monolith with clear module boundaries; split into services only when deploy cadence, team ownership, failure isolation, or scaling/compliance forces it.
+1. **Scope.** Name the system boundary, users, and whether this is greenfield or a review. An approved PRD from [prd-review](../prd-review/SKILL.md) is the recommended input for requirements; it is not a hard gate. Default to a modular monolith with clear module boundaries; split into services only when deploy cadence, team ownership, failure isolation, or scaling/compliance forces it.
 2. **Walk sections 1-10 in order.** Apply checklist items, fold in practices noted inline, and record evidence (docs, configs, metrics, or "missing").
 3. **Mark each CHECKPOINT** as Pass, Fail, or N/A. Fail needs a concrete fix. N/A needs a one-line reason.
 4. **Output.** A design doc or review with: architecture sketch (components and data flow), checkpoint ledger, gaps ranked by risk (data loss and security first, then correctness, then cost/latency), and next actions.

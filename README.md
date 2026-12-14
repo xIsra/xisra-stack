@@ -17,6 +17,7 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 | [agentic-system-design](skills/agentic-system-design/SKILL.md) | Design or review a hybrid system of deterministic services plus bounded AI agents, with section checkpoints. Requires system-design. |
 | [explain-flow](skills/explain-flow/SKILL.md) | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
 | [millionaire-mindset](skills/millionaire-mindset/SKILL.md) | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
+| [prd-review](skills/prd-review/SKILL.md) | Write or review a PRD for readiness: goals, scope, acceptance criteria, rollout, and sign-off, with section checkpoints. |
 | [product-singularity](skills/product-singularity/SKILL.md) | Steer product work toward a measurable ideal state, and flag changes that only add drift. |
 | [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
 | [simplify-module](skills/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
