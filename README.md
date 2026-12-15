@@ -27,7 +27,7 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 
 Recommended chain for product and architecture work: `prd-review`, then `domain-driven-design`, then `system-design`, then `agentic-system-design` (only if agents are in scope). Each is recommended input to the next. Agentic requires system-design.
 
-`domain-driven-design` produces a domain brief (glossary, bounded contexts + context map, aggregates with invariants, commands and events) for the consumers above. As a design phase, stop after step 3. Run step 4 at implementation.
+`domain-driven-design` produces a domain brief (glossary, bounded contexts + context map, aggregates with invariants, commands and events) for the consumers above. As a design phase, stop after workflow step 3 (Design the Domain Model) in section 4. Run step 4 at implementation.
 
 ## License
 
