@@ -77,7 +77,7 @@ Treat **memory writes as a poisoning vector**: validate writes, isolate per user
 - What is retrieved just-in-time vs preloaded, and how is compaction triggered?
 - How do agents and deterministic services share state without races?
 - Do sub-agents get isolated context and return summaries only?
-- How are memory writes validated, isolated per user, and retained/expired?
+- How are memory writes validated, isolated per user, with retention limits and a deletion path?
 
 ## 4. Tooling and action execution
 
