@@ -7,28 +7,35 @@ metadata:
 
 # System design
 
+**Consumes:** approved PRD from [prd-review](../prd-review/SKILL.md) + domain brief from [domain-driven-design](../domain-driven-design/SKILL.md) (glossary, bounded contexts + context map, aggregates with invariants, commands and events). Domain brief may be N/A for plain CRUD.
+**Produces:** architecture design or review with checkpoint ledger. If LLM agents are in scope, continue with [agentic-system-design](../agentic-system-design/SKILL.md).
+
 Design or review a classical distributed system: requirements, APIs, networking, compute, storage, caching, messaging, reliability, security, and operations. Walk the sections in order. Each section ends in a CHECKPOINT you must pass before moving on.
 
 For the full item-by-item checklist, see [references/checklist.md](references/checklist.md).
 
-If the system includes LLM agents or tool-using autonomy, finish this skill for the deterministic plane, then continue with [agentic-system-design](../agentic-system-design/SKILL.md).
+**Checkpoint rule:** Pass = every question answered with cited evidence. Fail = any question unanswered or answered no; record fix, owner and severity, then continue. N/A = one-line reason. Do not skip a section.
+
+**Exit rule:** every checkpoint is Pass or N/A, or every Fail has an owner and none is a blocker. Blocker sections: 1, 8, 9.
+
+As a design phase for domain-driven-design, that skill stops after its step 3 (domain model). Run its step 4 at implementation. See README.
 
 ## Workflow
 
-1. **Scope.** Name the system boundary, users, and whether this is greenfield or a review. An approved PRD from [prd-review](../prd-review/SKILL.md) is the recommended input for requirements; it is not a hard gate. Default to a modular monolith with clear module boundaries; split into services only when deploy cadence, team ownership, failure isolation, or scaling/compliance forces it.
-2. **Walk sections 1-10 in order.** Apply checklist items, fold in practices noted inline, and record evidence (docs, configs, metrics, or "missing").
-3. **Mark each CHECKPOINT** as Pass, Fail, or N/A. Fail needs a concrete fix. N/A needs a one-line reason.
-4. **Output.** A design doc or review with: architecture sketch (components and data flow), checkpoint ledger, gaps ranked by risk (data loss and security first, then correctness, then cost/latency), and next actions.
+1. **Scope and stage.** Name the system boundary and users. Attach the PRD and domain brief (or mark domain brief N/A for plain CRUD). Declare stage (prototype, MVP, growth, scale). Default to the smallest design meeting the NFRs. Reuse existing infra before adding any. Mark beyond-stage items N/A (deferred) with a revisit trigger. Map bounded contexts to module candidates. Default to a modular monolith with clear module boundaries; split into services only when deploy cadence, team ownership, failure isolation, or scaling/compliance forces it.
+2. **Spine then depth.** Walk requirements, NFRs, entities (from the domain brief), APIs, and a high-level sketch, then deep-dive the 2 to 3 riskiest areas across sections 1-10. Apply checklist items and record evidence.
+3. **Mark each CHECKPOINT** using the checkpoint rule above.
+4. **Output.** A design doc or review with: stage, reused infra, domain brief status, architecture sketch, checkpoint ledger, gaps ranked by risk (data loss and security first, then correctness, then cost/latency), and next actions.
 
 Do not invent product, vendor, or compliance facts. Treat vendor names as examples only.
 
 ## 1. Requirements and scope
 
-Capture functional flows and API boundaries. Set NFRs: availability (SLA, RPO/RTO), latency (p50/p95/p99), consistency vs availability (CAP/PACELC). Run back-of-the-envelope estimates for traffic, storage growth, bandwidth, and working-set cache size. Treat **cost** as an NFR with a budget (unit cost, peak spend), not a late optimization.
+Capture functional flows and API boundaries from the PRD. Set NFRs: availability (SLA, RPO/RTO), latency (p50/p95/p99), consistency vs availability (CAP/PACELC). Run back-of-the-envelope estimates for traffic, storage growth, bandwidth, and working-set cache size. Treat **cost** as an NFR with a budget (unit cost, peak spend), not a late optimization.
 
-**CHECKPOINT**
+**CHECKPOINT** (blocker)
 
-- What are the core user flows and API boundaries?
+- What are the core user flows and API boundaries (cited from PRD)?
 - What are the availability, latency, and consistency targets, with numbers?
 - Do the traffic/storage/bandwidth envelopes match the proposed scale?
 - What is the cost budget, and which design choices are driven by it?
@@ -57,22 +64,22 @@ Plan DNS/edge (GeoDNS, Anycast, DDoS mitigation), CDN for static and cacheable r
 
 ## 4. Compute and services architecture
 
-Keep the app tier stateless and horizontally scalable. Prefer a modular monolith until a decomposition force is real; avoid a distributed monolith. Use service discovery and a mesh only when you need mTLS, retries, or traffic splitting across many services. Auto-scale on CPU/memory/custom QPS or queue depth with warm-up. Manage infra as code (Terraform, Pulumi, Crossplane, or similar) on a paved platform path rather than one-off consoles.
+Keep the app tier stateless and horizontally scalable. Prefer a modular monolith until a decomposition force is real; avoid a distributed monolith. Use service discovery and a mesh only when you need mTLS, retries, or traffic splitting across many services. Auto-scale on CPU/memory/custom QPS or queue depth with warm-up. Manage infra as code (Terraform, Pulumi, Crossplane, or similar) on a paved platform path rather than one-off consoles. Bounded contexts from the domain brief become module candidates.
 
 **CHECKPOINT**
 
 - Is the compute tier stateless, and what forces (if any) justify multiple deployables?
-- How are module or service boundaries drawn to avoid a distributed monolith?
+- How are module or service boundaries drawn from the domain brief to avoid a distributed monolith?
 - What triggers scale-out, and is warm-up accounted for?
 - Is infrastructure defined and reviewable as code?
 
 ## 5. Data storage and modeling
 
-Pick stores by access pattern: relational, key-value, document, wide-column, search, object. Design indexes from reads, plan replication (single-leader vs multi-leader/leaderless), and shard with a key that avoids hotspots. Mitigate cross-shard queries up front.
+Pick stores by access pattern: relational, key-value, document, wide-column, search, object. Let aggregates from the domain brief drive store choice and consistency boundaries (one aggregate per transaction). Design indexes from reads, plan replication (single-leader vs multi-leader/leaderless), and shard with a key that avoids hotspots. Mitigate cross-shard queries up front.
 
 **CHECKPOINT**
 
-- Which store fits each workload, and what consistency does it provide?
+- Which store fits each aggregate/workload, and what consistency does it provide?
 - How do indexes and write amplification match the read/write ratio?
 - What is the replication model, and how are stale reads handled?
 - What is the shard key, and how are hotspots and cross-shard queries avoided?
@@ -90,12 +97,12 @@ Place caches at client, CDN, reverse proxy, distributed memory, and/or in-proces
 
 ## 7. Asynchronous processing and messaging
 
-Use task queues for point-to-point work and event streams for durable fan-out, sourcing, and replay. Assume at-least-once delivery with idempotent consumers. Partition by entity ID when order matters. Route poison messages to a DLQ with alerts and replay tooling.
+Use task queues for point-to-point work and event streams for durable fan-out, sourcing, and replay. Domain events from the domain brief use the outbox and idempotent consumers. Assume at-least-once delivery. Partition by entity ID when order matters. Route poison messages to a DLQ with alerts and replay tooling.
 
 **CHECKPOINT**
 
 - Queue vs stream: which fits each async path, and why?
-- How do consumers stay idempotent under at-least-once delivery?
+- How do domain-event consumers stay idempotent under at-least-once delivery with an outbox?
 - When is ordering required, and how is the partition key chosen?
 - Is there a DLQ with alerting and a documented replay path?
 
@@ -103,7 +110,7 @@ Use task queues for point-to-point work and event streams for durable fan-out, s
 
 Timeouts everywhere; retries with exponential backoff and jitter; circuit breakers; bulkheads per dependency; graceful degradation and load shedding. Prefer Saga and Transactional Outbox over 2PC. Plan multi-region DR (active-passive vs active-active) and run failover drills.
 
-**CHECKPOINT**
+**CHECKPOINT** (blocker)
 
 - Are timeouts, retries, circuit breakers, and bulkheads defined per dependency?
 - What degrades first under overload, and what is shed?
@@ -114,7 +121,7 @@ Timeouts everywhere; retries with exponential backoff and jitter; circuit breake
 
 AuthN/AuthZ via OAuth 2.0/OIDC, short-lived JWTs, RBAC/ABAC, mTLS internally. Protect data with TLS 1.3, encryption at rest, KMS envelope encryption, and rotated secrets. Validate input at the edge (WAF, OWASP Top 10, CORS). Meet residency, PII masking, retention, and deletion needs. Add supply-chain controls: SBOM generation, SLSA-aligned provenance, and signed artifacts in CI.
 
-**CHECKPOINT**
+**CHECKPOINT** (blocker)
 
 - How are callers authenticated and authorized end to end?
 - How are secrets, transit, and at-rest data protected and rotated?
@@ -136,13 +143,16 @@ Default to OpenTelemetry for traces, metrics, and correlated logs (RED/USE). Ale
 
 ```text
 System: <name and boundary>
+Stage: prototype | MVP | growth | scale
+Reused infra: <list or none>
+Domain brief: attached | N/A (plain CRUD)
 Style: modular-monolith | services | other (+ forces)
 Checkpoints:
-  1 Requirements ... Pass|Fail|N/A - <evidence>
+  1 Requirements ... Pass|Fail|N/A: <evidence>
   2 API ...
   ...
 Gaps (risk order):
-  1. <gap> - <impact> - <fix>
+  1. <gap>: <impact>: <fix> | owner | severity
 Next actions: <one or two concrete steps>
 Agentic follow-up: none | continue with agentic-system-design
 ```

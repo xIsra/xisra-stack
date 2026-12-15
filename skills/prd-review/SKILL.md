@@ -7,31 +7,35 @@ metadata:
 
 # PRD review
 
+**Consumes:** product brief, research, stakeholder input.
+**Produces:** approved PRD + glossary seed + business rules/invariants list + P0 flows. Next recommended skill: [domain-driven-design](../domain-driven-design/SKILL.md), then [system-design](../system-design/SKILL.md), then [agentic-system-design](../agentic-system-design/SKILL.md) only if agents are in scope.
+
 Write or review a product requirements document until it is ready for build. Walk the sections in order. Each section ends in a CHECKPOINT you must pass before moving on.
 
 For the full item-by-item checklist, see [references/checklist.md](references/checklist.md).
 
-Section 7 (technical and non-functional requirements) should hand off to [system-design](../system-design/SKILL.md) for architecture review, and to [agentic-system-design](../agentic-system-design/SKILL.md) when the product includes LLM agents. Those reviews are recommended follow-ons, not a hard gate inside this skill.
+**Checkpoint rule:** Pass = every question answered with cited evidence. Fail = any question unanswered or answered no; record fix, owner and severity, then continue. N/A = one-line reason. Do not skip a section.
+
+**Exit rule:** every checkpoint is Pass or N/A, or every Fail has an owner and none is a blocker. Blocker sections: 3, 5, 9.
 
 ## Workflow
 
-1. **Scope.** Name the product change, audience, and whether this is a new PRD, a readiness check, or a review of an existing draft. Prefer an Approved status only after every checkpoint is Pass or justified N/A.
+1. **Scope.** Name the product change, audience, and whether this is a new PRD, a readiness check, or a review of an existing draft. Prefer an Approved status only after the exit rule is met.
 2. **Walk sections 1-9 in order.** Apply checklist items, record evidence (links, quotes, metrics, or "missing"), and keep a decision log for choices that close open questions.
-3. **Mark each CHECKPOINT** as Pass, Fail, or N/A. Fail needs a concrete fix. N/A needs a one-line reason.
-4. **Hand off technical depth.** For section 7, summarize product NFRs here, then point architecture work at system-design (and agentic-system-design when agents are in scope).
-5. **Domain model next.** Once the PRD is Approved, [domain-driven-design](../domain-driven-design/SKILL.md) is the recommended next step to translate it into a domain model (soft recommendation, not a hard gate).
-6. **Output.** A readiness report or revised PRD that includes: checkpoint ledger, gaps ranked by risk (user harm and launch blockers first), open questions with owner and due date, kill/success thresholds, and sign-off status.
+3. **Mark each CHECKPOINT** using the checkpoint rule above.
+4. **Chain next.** Once the PRD is Approved, [domain-driven-design](../domain-driven-design/SKILL.md) is the recommended next step to produce a domain brief (glossary, bounded contexts, aggregates with invariants, commands and events). Then [system-design](../system-design/SKILL.md) consumes the PRD + domain brief. [agentic-system-design](../agentic-system-design/SKILL.md) follows only if agents are in scope. Soft recommendations, not hard gates inside this skill.
+5. **Output.** A readiness report or revised PRD that includes: checkpoint ledger, glossary seed, business rules/invariants list, P0 flows, gaps ranked by risk (user harm and launch blockers first), open questions with owner and due date, kill/success thresholds, and sign-off status.
 
 Do not invent research, metrics, stakeholder names, or compliance facts. Leave marked placeholders such as `[baseline TBD]` when data is missing.
 
 ## 1. Document metadata and alignment
 
-Require a clear title, version, and last-updated date. Name owners and stakeholders (PM, Tech Lead, Design Lead, key stakeholders). Set status: Draft, In Review, or Approved. Link related epics/tickets, designs, and architecture docs. Keep a short decision log of material product choices.
+Require a clear title, version, and last-updated date. Name owners and stakeholders (PM, Tech Lead, Design Lead, key stakeholders). Roles may be combined. Name who covers each, or mark N/A with a reason. Set status: Draft, In Review, or Approved. Link related epics/tickets, designs, and architecture docs. Keep a short decision log of material product choices.
 
 **CHECKPOINT**
 
 - Are title, version, and last-updated date present and current?
-- Are PM, Tech Lead, Design Lead, and key stakeholders named?
+- Are PM, Tech Lead, Design Lead, and key stakeholders named (combined roles allowed with who covers each, or N/A with reason)?
 - Is status accurate, and are related links reachable?
 - Is there a decision log entry for each closed material question?
 
@@ -50,7 +54,7 @@ State the problem in user terms. Name target audience or personas. Back the prob
 
 Write one primary objective. Define success KPIs with **baseline**, **target**, and **measurement window**. Add guardrail metrics that must not degrade. Set kill criteria (when to stop or roll back) and success thresholds (when to expand rollout).
 
-**CHECKPOINT**
+**CHECKPOINT** (blocker)
 
 - Is there a single primary objective?
 - Does every success KPI have baseline, target, and window?
@@ -72,12 +76,17 @@ List in-scope MVP work. List out-of-scope **non-goals** explicitly. Capture futu
 
 Describe end-to-end user flows. Write stories as "As a..., I want..., so that...". Prioritize P0/P1/P2 (P0 = Must-Have for MVP). Give every requirement testable acceptance criteria (Given/When/Then or equivalent pass/fail). Cover edge cases and error states: empty states, invalid inputs, timeouts, permission errors.
 
-**CHECKPOINT**
+Produce a **glossary seed** (domain nouns and verbs from the PRD), a **business rules/invariants list**, and an explicit list of **P0 flows** for the domain-driven-design handoff.
 
-- Do the flows cover the MVP end to end?
-- Are stories prioritized, with P0 clearly Must-Have?
+When AI agents are in scope, also specify: acceptable error rate with an eval acceptance criterion; which actions AI takes with vs without approval; data sensitivity classes; human fallback path.
+
+**CHECKPOINT** (blocker)
+
+- Do the flows cover the MVP end to end, and are P0 flows listed for the domain handoff?
+- Are stories prioritized, with P0 clearly Must-Have, and are glossary seed plus invariants listed?
 - Does every P0/P1 requirement have testable acceptance criteria?
 - Are empty, invalid, timeout, and permission states specified?
+- If AI is in scope: error rate/eval criterion, approval split, sensitivity classes, and human fallback stated?
 
 ## 6. Design and UX
 
@@ -92,14 +101,19 @@ Link current wireframes or mockups. Cover product copy and localization needs. R
 
 ## 7. Technical and non-functional requirements
 
-Capture product-level performance and scalability expectations, security and privacy needs (encryption, auth, PII, GDPR), dependencies (APIs, third parties, cross-team blockers), and analytics/tracking events. Keep this section at product intent; hand architecture detail to [system-design](../system-design/SKILL.md), and to [agentic-system-design](../agentic-system-design/SKILL.md) when AI agents are involved.
+Capture product-level performance and scalability expectations, security and privacy needs (encryption, auth, PII, residency), dependencies (APIs, third parties, cross-team blockers), and analytics/tracking events. Keep this section at product intent.
+
+Chain: after PRD approval comes [domain-driven-design](../domain-driven-design/SKILL.md) (domain brief), then [system-design](../system-design/SKILL.md) (architecture). Add [agentic-system-design](../agentic-system-design/SKILL.md) only when AI agents are involved.
+
+When AI is in scope, restate here: acceptable error rate with eval acceptance criterion; actions with vs without approval; data sensitivity classes; human fallback.
 
 **CHECKPOINT**
 
 - Are performance, security, privacy, and analytics needs stated in product terms?
 - Are external and cross-team dependencies named with owners?
 - Which tracking events prove the KPIs in section 3?
-- Is the architecture handoff to system-design (and agentic-system-design if needed) noted?
+- Is the chain noted: domain-driven-design, then system-design (and agentic-system-design if needed)?
+- If AI is in scope: error rate/eval, approval split, sensitivity classes, human fallback present?
 
 ## 8. Launch, rollout and risks
 
@@ -114,27 +128,28 @@ List risks with mitigations. Define rollout: feature flag, internal beta, phased
 
 ## 9. Final sign-off
 
-Require explicit approval from Product Lead, Engineering Lead, and Design Lead before status becomes Approved. Record name, date, and any conditions. Conditional approvals must list the condition and the owner who clears it.
+Require explicit approval from Product Lead, Engineering Lead, and Design Lead before status becomes Approved. Roles may be combined. Name who covers each, or mark N/A with a reason. Record name, date, and any conditions. Conditional approvals must list the condition and the owner who clears it.
 
-**CHECKPOINT**
+**CHECKPOINT** (blocker)
 
-- Has Product Lead approved, with date?
-- Has Engineering Lead approved, with date?
-- Has Design Lead approved, with date?
+- Has Product Lead approved, with date (or combined coverage / N/A with reason)?
+- Has Engineering Lead approved, with date (or combined coverage / N/A with reason)?
+- Has Design Lead approved, with date (or combined coverage / N/A with reason)?
 - Are any conditions listed with owners, or is approval unconditional?
 
 ## Deliverable shape
 
 ```text
 PRD: <title> v<version> (<status>)
+Produces: PRD | glossary seed | business rules/invariants | P0 flows
 Checkpoints:
   1 Metadata ... Pass|Fail|N/A: <evidence>
   2 Problem ...
   ...
 Gaps (risk order):
-  1. <gap>: <impact>: <fix>
+  1. <gap>: <impact>: <fix> | owner | severity
 Open questions: <question> | <owner> | <due date>
 Kill / success: <kill criteria> | <success thresholds>
-Sign-off: Product / Eng / Design: Approved|Pending|Conditional
-Architecture handoff: none | system-design | system-design + agentic-system-design
+Sign-off: Product / Eng / Design: Approved|Pending|Conditional|N/A
+Next: domain-driven-design -> system-design [-> agentic-system-design if agents]
 ```

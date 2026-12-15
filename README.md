@@ -25,6 +25,10 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 | [system-design](skills/system-design/SKILL.md) | Design or review classical distributed-system architecture with section checkpoints; continue with agentic-system-design when LLM agents are in scope. |
 | [token-diet](skills/token-diet/SKILL.md) | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
 
+Recommended chain for product and architecture work: `prd-review`, then `domain-driven-design`, then `system-design`, then `agentic-system-design` (only if agents are in scope). Each is recommended input to the next. Agentic requires system-design.
+
+`domain-driven-design` produces a domain brief (glossary, bounded contexts + context map, aggregates with invariants, commands and events) for the consumers above. As a design phase, stop after step 3. Run step 4 at implementation.
+
 ## License
 
 [MIT](LICENSE)
