@@ -10,7 +10,7 @@ metadata:
 **Consumes:** approved PRD from [prd-review](../prd-review/SKILL.md) + domain brief from [domain-driven-design](../domain-driven-design/SKILL.md) (glossary, bounded contexts + context map, aggregates with invariants, commands and events). Domain brief may be N/A for plain CRUD.
 **Produces:** architecture design or review with checkpoint ledger. If LLM agents are in scope, continue with [agentic-system-design](../agentic-system-design/SKILL.md).
 
-Design or review a classical distributed system: requirements, APIs, networking, compute, storage, caching, messaging, reliability, security, and operations. Walk the sections in order. Each section ends in a CHECKPOINT you must pass before moving on.
+Design or review a classical distributed system: requirements, APIs, networking, compute, storage, caching, messaging, reliability, security, and operations. Walk the sections in order. Each section ends in a CHECKPOINT marked by the checkpoint rule below.
 
 For the full item-by-item checklist, see [references/checklist.md](references/checklist.md).
 
@@ -23,7 +23,7 @@ As a design phase for domain-driven-design, that skill stops after its step 3 (d
 ## Workflow
 
 1. **Scope and stage.** Name the system boundary and users. Attach the PRD and domain brief (or mark domain brief N/A for plain CRUD). Declare stage (prototype, MVP, growth, scale). Default to the smallest design meeting the NFRs. Reuse existing infra before adding any. Mark beyond-stage items N/A (deferred) with a revisit trigger. Map bounded contexts to module candidates. Default to a modular monolith with clear module boundaries; split into services only when deploy cadence, team ownership, failure isolation, or scaling/compliance forces it.
-2. **Spine then depth.** Walk requirements, NFRs, entities (from the domain brief), APIs, and a high-level sketch, then deep-dive the 2 to 3 riskiest areas across sections 1-10. Apply checklist items and record evidence.
+2. **Spine then depth.** Walk requirements, NFRs, entities (from the domain brief), APIs, and a high-level sketch. Walk sections 1-10 in order and give each a status. Size the depth to the stage: deep-dive the 2 to 3 riskiest sections, and mark beyond-stage items in the rest N/A (deferred) with a revisit trigger. Apply checklist items and record evidence.
 3. **Mark each CHECKPOINT** using the checkpoint rule above.
 4. **Output.** A design doc or review with: stage, reused infra, domain brief status, architecture sketch, checkpoint ledger, gaps ranked by risk (data loss and security first, then correctness, then cost/latency), and next actions.
 
@@ -115,7 +115,7 @@ Timeouts everywhere; retries with exponential backoff and jitter; circuit breake
 - Are timeouts, retries, circuit breakers, and bulkheads defined per dependency?
 - What degrades first under overload, and what is shed?
 - How are multi-step writes coordinated without 2PC?
-- What is the DR topology, RPO/RTO, and last drill date?
+- What is the DR topology, RPO/RTO, and last drill date? (RPO/RTO always; multi-region DR and drill date may be N/A (deferred) per stage, S1.5)
 
 ## 9. Security and compliance
 
@@ -126,7 +126,7 @@ AuthN/AuthZ via OAuth 2.0/OIDC, short-lived JWTs, RBAC/ABAC, mTLS internally. Pr
 - How are callers authenticated and authorized end to end?
 - How are secrets, transit, and at-rest data protected and rotated?
 - What edge defenses and input validation exist?
-- Are SBOM/provenance/signing in the build, and are residency/deletion paths real?
+- Are SBOM/provenance/signing in the build, and are residency/deletion paths real? (SBOM/SLSA may be N/A (deferred) per stage, S1.5)
 
 ## 10. Observability, testing and deployment
 

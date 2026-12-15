@@ -58,7 +58,7 @@ Full item list for [SKILL.md](../SKILL.md). Mark each item covered, missing, or 
 - P7.3 Dependencies: APIs, third parties, cross-team blockers with owners.
 - P7.4 Analytics and tracking events that prove section 3 KPIs.
 - P7.5 Chain handoff: [domain-driven-design](../../domain-driven-design/SKILL.md), then [system-design](../../system-design/SKILL.md); add [agentic-system-design](../../agentic-system-design/SKILL.md) when LLM agents are in scope.
-- P7.6 If AI in scope: acceptable error rate with eval acceptance criterion; actions with vs without approval; data sensitivity classes; human fallback.
+- P7.6 When AI is in scope, confirm the AI inputs from section 5 are restated or linked.
 
 ## 8. Launch, rollout and risks
 

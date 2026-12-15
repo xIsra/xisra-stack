@@ -10,7 +10,7 @@ metadata:
 **Consumes:** product brief, research, stakeholder input.
 **Produces:** approved PRD + glossary seed + business rules/invariants list + P0 flows. Next recommended skill: [domain-driven-design](../domain-driven-design/SKILL.md), then [system-design](../system-design/SKILL.md), then [agentic-system-design](../agentic-system-design/SKILL.md) only if agents are in scope.
 
-Write or review a product requirements document until it is ready for build. Walk the sections in order. Each section ends in a CHECKPOINT you must pass before moving on.
+Write or review a product requirements document until it is ready for build. Walk the sections in order. Each section ends in a CHECKPOINT marked by the checkpoint rule below.
 
 For the full item-by-item checklist, see [references/checklist.md](references/checklist.md).
 
@@ -105,7 +105,7 @@ Capture product-level performance and scalability expectations, security and pri
 
 Chain: after PRD approval comes [domain-driven-design](../domain-driven-design/SKILL.md) (domain brief), then [system-design](../system-design/SKILL.md) (architecture). Add [agentic-system-design](../agentic-system-design/SKILL.md) only when AI agents are involved.
 
-When AI is in scope, restate here: acceptable error rate with eval acceptance criterion; actions with vs without approval; data sensitivity classes; human fallback.
+When AI is in scope, confirm the AI inputs from section 5 are restated or linked.
 
 **CHECKPOINT**
 
@@ -113,7 +113,7 @@ When AI is in scope, restate here: acceptable error rate with eval acceptance cr
 - Are external and cross-team dependencies named with owners?
 - Which tracking events prove the KPIs in section 3?
 - Is the chain noted: domain-driven-design, then system-design (and agentic-system-design if needed)?
-- If AI is in scope: error rate/eval, approval split, sensitivity classes, human fallback present?
+- If AI is in scope: are the AI inputs from section 5 restated or linked?
 
 ## 8. Launch, rollout and risks
 

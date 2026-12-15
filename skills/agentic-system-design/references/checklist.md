@@ -32,7 +32,7 @@ Full item list for [SKILL.md](../SKILL.md). Agent-specific only. For classical d
 - A3.2 Long-term: Semantic (RAG: vector DB + hybrid BM25 + dense, chunking, reranking); Episodic (past interactions, preferences, resolved trajectories); Procedural (dynamic few-shot or system prompt injection by task type).
 - A3.3 State synchronization: deterministic services and agents share a single source of truth without race conditions.
 - A3.4 Context engineering: just-in-time retrieval via references (paths, queries, IDs); compaction and tool-result clearing on long trajectories; sub-agent context isolation with distilled summaries returned upstream.
-- A3.5 Memory writes treated as a poisoning vector: validate, isolate per user, set retention.
+- A3.5 Memory writes treated as a poisoning vector: validate writes, isolate per user, and set retention limits and a deletion path.
 
 ## 4. Tooling and action execution
 

@@ -11,7 +11,7 @@ metadata:
 **Consumes:** [system-design](../system-design/SKILL.md) checkpoint ledger + domain brief from [domain-driven-design](../domain-driven-design/SKILL.md) (glossary, bounded contexts, aggregates with invariants, commands and events). PRD from [prd-review](../prd-review/SKILL.md) is recommended upstream input.
 **Produces:** Agent spec (see deliverable) per agent, plus checkpoint ledger and ranked gaps.
 
-Design or review a hybrid architecture: deterministic software (APIs, databases, state machines) plus bounded autonomous AI agents (reasoning loops, tool execution, dynamic routing). This skill covers **agent-specific** concerns only. Walk the sections in order. Each section ends in a CHECKPOINT you must pass before moving on.
+Design or review a hybrid architecture: deterministic software (APIs, databases, state machines) plus bounded autonomous AI agents (reasoning loops, tool execution, dynamic routing). This skill covers **agent-specific** concerns only. Walk the sections in order. Each section ends in a CHECKPOINT marked by the checkpoint rule below.
 
 **Requires [system-design](../system-design/SKILL.md)** as a design dependency (`metadata.requires`). Nothing in the skills runtime enforces it; you must attach or run that review yourself. Classic distributed-systems topics live there. Do not re-litigate them here; cite that review's section and status.
 
@@ -69,7 +69,7 @@ Cover agent short-term session/thread state, pruning/summarization, and long-ter
 
 Apply context engineering: just-in-time retrieval via lightweight references; compact or clear stale tool results; isolate sub-agent contexts and return distilled summaries to the parent.
 
-Treat **memory writes as a poisoning vector**: validate writes, isolate per user, and set retention limits.
+Treat **memory writes as a poisoning vector**: validate writes, isolate per user, and set retention limits and a deletion path.
 
 **CHECKPOINT**
 
@@ -87,7 +87,7 @@ Design strict tool schemas (JSON Schema / Pydantic), keep tools per agent small 
 
 Prefer MCP (or equivalent) for tool integration. Pin tool and server versions and review description diffs (a changed description is a prompt change). Carry per-tool metadata (read-only, destructive, idempotent hints, owner); server annotations are untrusted. Validate server-side. Use scoped OAuth for remote servers. Add contract tests per tool (schema, error shape, idempotency replay). Treat tool descriptions and outputs as untrusted (tool-poisoning risk). Watch the lethal trifecta: private data + untrusted content + an exfiltration channel.
 
-Provide global kill switch, per-tool disable flags, undo/compensation, and dry-run or plan-then-execute for destructive tools (see also section 2).
+Kill switch, per-tool disable, compensation and dry-run: see section 2.
 
 **CHECKPOINT** (blocker)
 
