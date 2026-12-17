@@ -17,6 +17,7 @@ Skills stay in flat folders at `skills/<name>/SKILL.md`. Optional discovery meta
 | Skill | Tags | Use it to |
 | --- | --- | --- |
 | [explain-flow](skills/explain-flow/SKILL.md) | `engineering`, `onboarding`, `architecture` | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
+| [game-design-workflow](skills/game-design-workflow/SKILL.md) | `engineering`, `product`, `game-dev` | Diagnose any game project's real state, pick one verified next move, and gate progress on evidence plus human play. |
 | [millionaire-mindset](skills/millionaire-mindset/SKILL.md) | `business`, `strategy` | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
 | [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | `media`, `teaching`, `content` | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
 | [simplify-module](skills/simplify-module/SKILL.md) | `engineering`, `refactoring` | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
