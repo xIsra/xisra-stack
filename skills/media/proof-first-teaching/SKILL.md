@@ -1,6 +1,8 @@
 ---
 name: proof-first-teaching
 description: Use when creating, diagnosing, or planning educational content, tutorials, or a content niche.
+metadata:
+  field: media
 ---
 
 # Proof-first teaching

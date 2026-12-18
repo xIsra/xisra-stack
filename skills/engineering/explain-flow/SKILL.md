@@ -1,6 +1,8 @@
 ---
 name: explain-flow
 description: Use when you need to explain a complex flow or subject in a simple way.
+metadata:
+  field: engineering
 ---
 
 # Explain flow

@@ -1,6 +1,8 @@
 ---
 name: token-diet
 description: Use when choosing a model tier, delegating to subagents, or watching token spend and usage.
+metadata:
+  field: engineering
 ---
 
 # Token diet (3-level system)
