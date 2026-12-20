@@ -2,7 +2,7 @@
 name: millionaire-mindset
 description: Use when you want an idea grilled until it becomes its strongest, most pitchable version.
 metadata:
-  field: business
+  tags: "business, strategy"
 ---
 
 # Millionaire mindset

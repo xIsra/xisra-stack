@@ -1,6 +1,6 @@
 # xisra-stack
 
-Reusable [Agent Skills](https://agentskills.io) by [Israel Kouperman](https://xisra.com). Skills live at `skills/<field>/<skill-name>/SKILL.md`, so they work with any agent the [skills CLI](https://skills.sh) supports. The CLI (v1.11.0+) discovers nested skills recursively up to depth 3.
+Reusable [Agent Skills](https://agentskills.io) by [Israel Kouperman](https://xisra.com). Each skill is a folder under `skills/` with a `SKILL.md`, so it works with any agent the [skills CLI](https://skills.sh) supports.
 
 ## Install
 
@@ -12,27 +12,15 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 
 ## Skills
 
-Fields: `engineering`, `product`, `business`, `marketing`, `media`. Put each new skill under `skills/<field>/<name>/` with a `SKILL.md`, and set `metadata.field` in the frontmatter to match the folder.
+Skills stay in flat folders at `skills/<name>/SKILL.md`. Optional discovery metadata uses `metadata.tags`: a quoted comma-separated lowercase string (Agent Skills `metadata` is a string-to-string map).
 
-### Engineering
-
-| Skill | Use it to |
-| --- | --- |
-| [explain-flow](skills/engineering/explain-flow/SKILL.md) | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
-| [simplify-module](skills/engineering/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
-| [token-diet](skills/engineering/token-diet/SKILL.md) | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
-
-### Business
-
-| Skill | Use it to |
-| --- | --- |
-| [millionaire-mindset](skills/business/millionaire-mindset/SKILL.md) | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
-
-### Media
-
-| Skill | Use it to |
-| --- | --- |
-| [proof-first-teaching](skills/media/proof-first-teaching/SKILL.md) | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
+| Skill | Tags | Use it to |
+| --- | --- | --- |
+| [explain-flow](skills/explain-flow/SKILL.md) | `engineering`, `onboarding`, `architecture` | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
+| [millionaire-mindset](skills/millionaire-mindset/SKILL.md) | `business`, `strategy` | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
+| [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | `media`, `teaching`, `content` | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
+| [simplify-module](skills/simplify-module/SKILL.md) | `engineering`, `refactoring` | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
+| [token-diet](skills/token-diet/SKILL.md) | `engineering`, `context`, `prompts` | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
 
 ## License
 
