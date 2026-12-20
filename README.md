@@ -12,14 +12,15 @@ npx skills add xIsra/xisra-stack --list                 # list without installin
 
 ## Skills
 
-| Skill | Use it to |
-| --- | --- |
-| [explain-flow](skills/explain-flow/SKILL.md) | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
-| [millionaire-mindset](skills/millionaire-mindset/SKILL.md) | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
-| [product-singularity](skills/product-singularity/SKILL.md) | Steer product work toward a measurable ideal state, and flag changes that only add drift. |
-| [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
-| [simplify-module](skills/simplify-module/SKILL.md) | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
-| [token-diet](skills/token-diet/SKILL.md) | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
+Skills stay in flat folders at `skills/<name>/SKILL.md`. Optional discovery metadata uses `metadata.tags`: a quoted comma-separated lowercase string (Agent Skills `metadata` is a string-to-string map).
+
+| Skill | Tags | Use it to |
+| --- | --- | --- |
+| [explain-flow](skills/explain-flow/SKILL.md) | `engineering`, `onboarding`, `architecture` | Trace how data moves through code as one `→` chain of real hops, from trigger to the field that changed. |
+| [millionaire-mindset](skills/millionaire-mindset/SKILL.md) | `business`, `strategy` | Grill an idea hot-seat style until it is the strongest, most pitchable version of itself. |
+| [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | `media`, `teaching`, `content` | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
+| [simplify-module](skills/simplify-module/SKILL.md) | `engineering`, `refactoring` | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
+| [token-diet](skills/token-diet/SKILL.md) | `engineering`, `context`, `prompts` | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
 
 ## License
 

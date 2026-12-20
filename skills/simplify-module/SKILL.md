@@ -1,6 +1,8 @@
 ---
 name: simplify-module
 description: Use when simplifying, cleaning up, or refactoring existing code without changing its behavior.
+metadata:
+  tags: "engineering, refactoring"
 ---
 
 # Simplify module
