@@ -22,6 +22,7 @@ Skills stay in flat folders at `skills/<name>/SKILL.md`. Optional discovery meta
 | [over-9000](skills/over-9000/SKILL.md) | `engineering`, `prompts`, `performance` | Rewrite an ordinary goal into delusional 10x to 100x targets, pick one, then attack it with measured verification. |
 | [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | `media`, `teaching`, `content` | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
 | [simplify-module](skills/simplify-module/SKILL.md) | `engineering`, `refactoring` | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
+| [thumbnail-composer](skills/thumbnail-composer/SKILL.md) | `media`, `design`, `thumbnails` | Compose blog, YouTube, or social thumbnails in reviewable steps (brief, assets, 3 variations, exact export), never as a one-shot image. |
 | [token-diet](skills/token-diet/SKILL.md) | `engineering`, `context`, `prompts` | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
 
 ## License
