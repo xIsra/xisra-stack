@@ -3,6 +3,7 @@ name: domain-driven-design
 description: Use when turning a PRD into code, modeling business domains, or refactoring anemic CRUD into rich domain models.
 metadata:
   related_skills: prd-review, system-design, agentic-system-design
+  tags: "engineering, architecture, design"
 ---
 
 # Domain-Driven Design (DDD) Execution Guide

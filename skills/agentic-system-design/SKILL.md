@@ -4,6 +4,7 @@ description: Use when designing or reviewing a system that mixes deterministic s
 metadata:
   requires: system-design
   related_skills: prd-review, domain-driven-design
+  tags: "engineering, architecture, agents"
 ---
 
 # Agentic system design

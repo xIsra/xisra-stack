@@ -3,6 +3,7 @@ name: prd-review
 description: Use when writing, reviewing, or checking the readiness of a product requirements document (PRD).
 metadata:
   related_skills: system-design, agentic-system-design, domain-driven-design
+  tags: "product, engineering"
 ---
 
 # PRD review
