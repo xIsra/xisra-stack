@@ -23,6 +23,7 @@ Skills stay in flat folders at `skills/<name>/SKILL.md`. Optional discovery meta
 | [proof-first-teaching](skills/proof-first-teaching/SKILL.md) | `media`, `teaching`, `content` | Create, diagnose, or plan teaching content around checkable proof and the reason behind each step, not the bare artifact. |
 | [simplify-module](skills/simplify-module/SKILL.md) | `engineering`, `refactoring` | Make existing code smaller and clearer in small verified steps, with every observable behavior kept. |
 | [token-diet](skills/token-diet/SKILL.md) | `engineering`, `context`, `prompts` | Route work across 3 model levels (80% / 15% / 5%) picked from CursorBench, and watch token spend against the budget. |
+| [ux-feel-audit](skills/ux-feel-audit/SKILL.md) | `design`, `ux`, `frontend` | Audit and patch interaction feel on existing screens using 10 UX laws (motion restraint, Fitts, Hick, Doherty). |
 
 ## License
 
